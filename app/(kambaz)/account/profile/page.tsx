@@ -3,10 +3,8 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAccountContext, type User } from "../AccountContext";
 import * as client from "../client";
-import { useUsersStore } from "../../store/usersStore";
 
 export default function Profile() {
-  const syncUser = useUsersStore((state) => state.syncUser);
   const [profile, setProfile] = useState<User | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -27,7 +25,6 @@ export default function Profile() {
     setError("");
     try {
       const user = await client.updateUser(profile);
-      syncUser(user);
       setCurrentUser(user);
       setProfile(user);
     } catch (error) {

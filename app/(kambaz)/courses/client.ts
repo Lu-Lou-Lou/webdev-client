@@ -1,9 +1,10 @@
 import { axiosWithCredentials as api } from "../account/client";
+import type { User } from "../account/AccountContext";
 import type { Course } from "../store/coursesStore";
 import type { CourseModule } from "../store/modulesStore";
 import type { Assignment } from "../store/assignmentsStore";
 
-const HTTP_SERVER = process.env.NEXT_PUBLIC_HTTP_SERVER;
+const HTTP_SERVER = (process.env.NEXT_PUBLIC_HTTP_SERVER || "http://localhost:4000").replace(/\/$/, "");
 const COURSES_API = `${HTTP_SERVER}/api/courses`;
 const MY_COURSES_API = `${HTTP_SERVER}/api/users/current/courses`;
 const MODULES_API = `${HTTP_SERVER}/api/modules`;
@@ -66,4 +67,8 @@ export async function updateAssignment(assignment: Assignment) {
 
 export async function deleteAssignment(courseId: string, assignmentId: string) {
   await api.delete(`${ASSIGNMENTS_API}/${segment(assignmentId)}`, { params: { courseId } });
+}
+
+export async function findUsersForCourse(courseId: string, signal?: AbortSignal) {
+  return (await api.get<User[]>(`${COURSES_API}/${segment(courseId)}/users`, { signal })).data;
 }

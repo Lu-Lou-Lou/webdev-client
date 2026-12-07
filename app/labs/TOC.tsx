@@ -5,7 +5,7 @@ const pill = "block rounded-full bg-blue-600 px-3 py-1.5 text-center text-sm fon
 export default function TOC() {
   return (
     <>
-    <h4>Ying-Lou</h4>
+    <h4>Ying-Lou Lu</h4>
     <ul className="m-0 flex list-none flex-col gap-2 p-0">
       <li>
         <Link className={pill} href="/labs" id="wd-home-link">
@@ -26,6 +26,9 @@ export default function TOC() {
       </li>
       <li>
         <Link className={pill} href="/labs/lab5">Lab 5</Link>
+      </li>
+      <li>
+        <Link className={pill} href="/labs/lab6" id="wd-toc-lab6-link">Lab 6</Link>
       </li>
       <li>
         <a className={pill} href="https://kambaz.dev/book/ch1" id="wd-toc-book-link">

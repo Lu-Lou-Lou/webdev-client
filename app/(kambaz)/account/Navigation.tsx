@@ -49,6 +49,15 @@ export default function AccountNavigation() {
       >
         Profile
       </Link>}
+      {currentUser?.role === "ADMIN" && <Link
+        href="/account/users"
+        id="wd-account-users-link"
+        className={pathname === "/account/users"
+          ? "list-group-item active border-0"
+          : "list-group-item border-0 text-red-600"}
+      >
+        Users
+      </Link>}
     </div>
   );
 }

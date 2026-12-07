@@ -6,10 +6,8 @@ import { useRouter } from "next/navigation";
 import { useAccountContext } from "../AccountContext";
 import * as client from "../client";
 
-import { useUsersStore } from "../../store/usersStore";
 
 export default function Signup() {
-  const syncUser = useUsersStore((state) => state.syncUser);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [verifyPassword, setVerifyPassword] = useState("");
@@ -31,7 +29,6 @@ export default function Signup() {
     setBusy(true);
     try {
       const user = await client.signup({ username, password });
-      syncUser(user);
       setCurrentUser(user);
       router.push("/account/profile");
     } catch (error) {

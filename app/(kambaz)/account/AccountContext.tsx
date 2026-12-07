@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, type ReactNode } from "react";
-import usersJson from "../database/users.json";
+import type usersJson from "../database/users.json";
 
 type SeedUser = (typeof usersJson)[number];
 export type User = Omit<SeedUser, "password"> & { password?: string; dob?: string };

@@ -14,7 +14,7 @@ export default function Labs() {
       >
         Client GitHub Repository
       </a>
-      <a id="wd-server-github" href="https://github.com/Lu-Lou-Lou/webdev-server/tree/a5"
+      <a id="wd-server-github" href="https://github.com/Lu-Lou-Lou/webdev-server/tree/ch6"
         target="_blank" rel="noreferrer" className="me-3 text-blue-600 underline">
         Server GitHub Repository
       </a>
@@ -40,6 +40,11 @@ export default function Labs() {
         </li>
         <li>
           <Link href="/labs/lab5" id="wd-lab5-link">Lab 5</Link>
+        </li>
+        <li>
+        <Link href="/labs/lab6" id="wd-lab6-link">
+          Lab 6
+        </Link>
         </li>
         <li>
           <Link href="/" id="wd-kambaz-link">Kambaz</Link>

@@ -1,6 +1,7 @@
 import { axiosWithCredentials as api } from "../account/client";
 
-const USERS_API = `${process.env.NEXT_PUBLIC_HTTP_SERVER}/api/users`;
+const HTTP_SERVER = (process.env.NEXT_PUBLIC_HTTP_SERVER || "http://localhost:4000").replace(/\/$/, "");
+const USERS_API = `${HTTP_SERVER}/api/users`;
 
 export async function enrollIntoCourse(userId: string, courseId: string) {
   await api.post(`${USERS_API}/${encodeURIComponent(userId)}/courses/${encodeURIComponent(courseId)}`);

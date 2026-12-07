@@ -39,7 +39,7 @@ export default function Dashboard() {
 
   useEffect(() => {
     let active = true;
-    refresh(() => active).catch((error: unknown) => {
+    Promise.resolve().then(() => refresh(() => active)).catch((error: unknown) => {
       if (active) setError(getAccountError(error, "Unable to load courses."));
     });
     return () => { active = false; };
